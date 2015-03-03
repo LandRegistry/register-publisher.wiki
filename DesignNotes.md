@@ -44,5 +44,14 @@ See the "Message acknowledgment" and "Message durability" sections of [https://w
 
 One approach to improving the robustness of the messaging system may be to track all messages in a list, then remove them once the corresponding 'ack' has been received. In that way, recent messages could be re-sent if either end of a channel fails. See ["Confirms (aka Publisher Acknowledgements)"](https://www.rabbitmq.com/confirms.html) and ["Introducing Publisher Confirms"](http://www.rabbitmq.com/blog/2011/02/10/introducing-publisher-confirms/)for further details.
 
+### "Dead Letter" Exchange
+
+Messages can be re-published to another exchange for these events:
+
+* The message is rejected (basic.reject or basic.nack) with requeue=false,
+* The "Time-To_Live" (TTL) for the message expires; or
+* The queue length limit is exceeded.
+
+See [https://www.rabbitmq.com/dlx.html](https://www.rabbitmq.com/dlx.html) for details.
 
 
