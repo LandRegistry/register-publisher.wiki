@@ -6,10 +6,47 @@ The "Register Publisher" (RP) implements a message-forwarding service via the [A
 
 ## "Crash-Proofing"
 
-We hope to avoid losing any messages published by the "System of Record", even if the AMQP broker crashes or its client applications do so.
+We hope to avoid losing any messages published by the "System of Record", even if the AMQP broker crashes or its client applications do so, or there is a network failure etc.
 
 At the time of writing, [RabbitMQ](https://www.rabbitmq.com) is the broker of choice and it offers extensions to the AMQP standard that support a "message confirmation" model, in preference to a time-consuming Transactions one.
 
 _Note that this decision (amongst others) ties the migration process to the RabbitMQ broker._
+
+## The Error Handling Model
+
+From [http://www.openamq.org/doc:amqp-background](http://www.openamq.org/doc:amqp-background):
+
+> The AMQP error handling model is designed to be simple, robust, and unambiguous.
+
+> Most methods have a single possible response. Some methods have multiple responses. The most heavily used methods are entirely asynchronous and do not expect responses.
+
+> When a method succeeds, the server responds if the method is synchronous, or says nothing if the method is asynchronous.
+
+> When a method fails, the server "raises an exception", which is a fatal error. The exception can happen at two levels:
+
+> * The channel level, for soft errors (configuration, usually).
+> * The connection level, for hard errors (programming faults, usually).
+
+> After an exception, both sides close the channel or connection using a hand-shaked procedure. Any work in progress is discarded.
+
+> The advantages of this model are that:
+
+> * Success is silent, in the case of asynchronous methods, so the protocol is not chatty, and fast.
+> * Failure is unrecoverable, so errors get fixed. I.e. any fault is highlighted very rapidly, and must be fixed.
+
+> The technique of "clear failure" is widely used to force applications to be robust. This is part of the reasoning behind the use of assertions in programming. The goal in AMQP is to ensure that when a middleware architecture has been tested and appears to work, there really are no errors, grey areas, or corner cases that are being covered up by error recovery in the application.
+
+**Thus by default, messages can be lost!**
+
+### Message Persistence
+
+AMQP/RabbitMQ supports the notion of durable exchanges, queues and messages.
+
+See the "Message acknowledgment" and "Message durability" sections of [https://www.rabbitmq.com/tutorials/tutorial-two-python.html](https://www.rabbitmq.com/tutorials/tutorial-two-python.html) for examples.
+
+### The RabbitMQ Confirmation Model
+
+One approach to improving the robustness of the messaging system may be to track all messages in a list, then remove them once the corresponding 'ack' has been received. In that way, recent messages could be re-sent if either end of a channel fails. See ["Confirms (aka Publisher Acknowledgements)"](https://www.rabbitmq.com/confirms.html) and ["Introducing Publisher Confirms"](http://www.rabbitmq.com/blog/2011/02/10/introducing-publisher-confirms/)for further details.
+
 
 
