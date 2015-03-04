@@ -8,6 +8,8 @@ At the time of writing, [RabbitMQ](https://www.rabbitmq.com) is the broker of ch
 
 _Note that this decision (amongst others) ties the migration process to the RabbitMQ broker._
 
+**It seems that the Confirmation Model is better than the Transaction one, if only because the latter does not support "distributed" transactions - i.e. it appears to be difficult to integrate database transactions with the AMQP ones. It is possible that duplicate messages will be sent after a broker crash in the confirmation case but any client should be able to ignore those.**
+
 ## The Error Handling Model
 
 From [http://www.openamq.org/doc:amqp-background](http://www.openamq.org/doc:amqp-background):
