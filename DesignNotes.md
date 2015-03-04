@@ -34,6 +34,12 @@ From [http://www.openamq.org/doc:amqp-background](http://www.openamq.org/doc:amq
 
 **Thus by default, messages can be lost!**
 
+### Transactions
+
+AMQP/RabbitMQ does support transactions, after a fashion: https://www.rabbitmq.com/semantics.html
+
+They apply to a single queue, which is what we have in the RP application.
+
 ### Message Persistence
 
 AMQP/RabbitMQ supports the notion of durable exchanges, queues and messages.
