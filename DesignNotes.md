@@ -40,6 +40,13 @@ AMQP/RabbitMQ does support transactions, after a fashion: https://www.rabbitmq.c
 
 They apply to a single queue, which is what we have in the RP application.
 
+However (from http://stackoverflow.com/questions/20541434/spring-rabbitmq-transactions-and-transaction-manager):
+
+> Rabbit does support local transactions. For example in a transaction if something happens in you consumer, and the received message cannot be processed the message is sent back to broker and is not consumed.
+
+> Different from other brokers (such as most of the JMS based ones) is that Rabbit does not support distributed transactions (XA transcations). This means you cannot have the same transaction when sending a message over Rabbit and persisting some data in the database.
+
+
 ### Message Persistence
 
 AMQP/RabbitMQ supports the notion of durable exchanges, queues and messages.
