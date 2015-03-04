@@ -50,6 +50,14 @@ See the "Message acknowledgment" and "Message durability" sections of [https://w
 
 One approach to improving the robustness of the messaging system may be to track all messages in a list, then remove them once the corresponding 'ack' has been received. In that way, recent messages could be re-sent if either end of a channel fails. See ["Confirms (aka Publisher Acknowledgements)"](https://www.rabbitmq.com/confirms.html) and ["Introducing Publisher Confirms"](http://www.rabbitmq.com/blog/2011/02/10/introducing-publisher-confirms/)for further details.
 
+See http://stackoverflow.com/questions/17810112/integrating-rabbitmq-with-database-transactions also:
+
+> RabbitMQ encourages you to use publisher confirms rather than transactions. Transactions do not perform well.
+
+> In any case, transactions don't usually work very well with a service oriented architecture. It's better to adopt an 'eventually consistent' approach, where failure can be retried at a later date and duplicate idempotent messages are ignored.
+
+> In your example I would do the database update and commit it before publishing the message. When the publisher confirm returns, I would update a field in the database record to indicate that the message had been sent. You can then have a sweeper process come along later, check for unsent messages and send them on their way. If the message did get through, but for some reason the confirm, or subsequent database write failed, you will get a duplicate message. But that won't matter, because you've designed your messages to be idempotent.
+
 ### "Dead Letter" Exchange
 
 Messages can be re-published to another exchange for these events:
