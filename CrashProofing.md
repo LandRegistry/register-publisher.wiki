@@ -1,12 +1,16 @@
 # Design Notes: "Crash-Proofing"
 
+## Overview
+
 We hope to avoid losing any messages published by the "System of Record", even if the AMQP broker crashes or its client applications do so, or there is a network failure etc.
 
-At the time of writing, [RabbitMQ](https://www.rabbitmq.com) is the broker of choice and it offers extensions to the AMQP standard that support a "message confirmation" model, in preference to a time-consuming Transactions one.
+At the time of writing, [RabbitMQ](https://www.rabbitmq.com) is the broker of choice and it offers extensions to the AMQP standard that help to promise robust message delivery. The RabbitMQ [Reliability Guide](https://www.rabbitmq.com/reliability.html) provides a very good overview of the requirements and implications.
 
-_Note that this decision (amongst others) ties the migration process to the RabbitMQ broker._
+_Note that the decision (amongst others) to employ those extensions ties the migration process to the RabbitMQ broker._
 
-**It seems that the Confirmation Model is better than the Transaction one, if only because the latter does not support "distributed" transactions - i.e. it appears to be difficult to integrate database transactions with the AMQP ones. It is possible that duplicate messages will be sent after a broker crash in the confirmation case but any client should be able to ignore those.**
+**It seems that the Confirmation Model is better than the Transaction one, if only because the latter does not support "distributed" transactions - i.e. it appears to be difficult to integrate database transactions with the AMQP ones.**
+
+It is possible that duplicate messages will be sent after a broker/producer crash in the confirmation case but any client should be able to ignore those. Transactions can also be significantly slower than Confirmations, apparently.
 
 ## The Error Handling Model
 
