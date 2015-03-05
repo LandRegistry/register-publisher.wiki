@@ -57,6 +57,8 @@ See the "Message acknowledgment" and "Message durability" sections of [https://w
 
 One approach to improving the robustness of the messaging system may be to track all messages in a list, then remove them once the corresponding 'ack' has been received. In that way, recent messages could be re-sent if either end of a channel fails. See ["Confirms (aka Publisher Acknowledgements)"](https://www.rabbitmq.com/confirms.html) and ["Introducing Publisher Confirms"](http://www.rabbitmq.com/blog/2011/02/10/introducing-publisher-confirms/)for further details.
 
+Note that the latter advocates the use of a set to hold the ids of messages that are pending confirmation; that is fine of course but the set data itself ought to be persistent - i.e. have some kind of backup/restore mechanism to/from long-term storage.
+
 See http://stackoverflow.com/questions/17810112/integrating-rabbitmq-with-database-transactions also:
 
 > RabbitMQ encourages you to use publisher confirms rather than transactions. Transactions do not perform well.
