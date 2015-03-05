@@ -5,7 +5,7 @@
 ## Messaging Broker
 > Messaging brokers receive messages from publishers (applications that publish them, also known as producers) and route them to consumers (applications that process them).
 
-[RabbitMQ](https://www.rabbitmq.com) is one such well-known broker as is the one used for the migration process.
+[RabbitMQ](https://www.rabbitmq.com) is one such well-known broker and is the one used for the migration process.
 
 ## Exchanges, Messages and Queues
 
