@@ -4,7 +4,7 @@
 
 We hope to avoid losing any messages published by the "System of Record", even if the AMQP broker crashes or its client applications do so, or there is a network failure etc.
 
-At the time of writing, [RabbitMQ](https://www.rabbitmq.com) is the broker of choice and it offers extensions to the AMQP standard that help to promise robust message delivery. The RabbitMQ [Reliability Guide](https://www.rabbitmq.com/reliability.html) provides a very good overview of the requirements and implications.
+At the time of writing, [RabbitMQ](https://www.rabbitmq.com) is the broker of choice and it offers [extensions](https://www.rabbitmq.com/extensions.html) to the AMQP standard that help to promise robust message delivery. The RabbitMQ [Reliability Guide](https://www.rabbitmq.com/reliability.html) provides a very good overview of the requirements and implications.
 
 _Note that the decision (amongst others) to employ those extensions ties the migration process to the RabbitMQ broker._
 
