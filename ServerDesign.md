@@ -8,7 +8,7 @@ The Register-Publisher application is written in Python (3) and the design is fa
 
 A single queue receives messages from the "System of Record" producer (SoR) and another queue transmits those messages to the "Feeder" consumer, via the RP application. Strictly speaking however, messages are in fact published to an exchange, the default 'direct' one; that automatically sets the SoR routing key to the name of the queue, so that it appears that messages can be sent directly to the queue.
 
-The messages are passed on to a 'fanout' exchange, with a specified routing key (queue name). In fact, with this type of exchange, naming a queue is not required - a client could simply hook up with the exchange via a temporary queue. However using a named queue should permit the exchange type to be changed to a 'direct' one in principle; the advantage of using a fanout exchange is that other types of client could also consume the messages - a web-based monitor for example.
+The messages are passed on to a 'fanout' exchange, with a specified routing key (queue name). In fact, with this type of exchange, naming a queue is not required - a client could simply hook up with the exchange via a temporary queue. However using a named queue should permit the exchange type to be changed to a 'direct' one in principle, if desired; the advantage of using a fanout exchange is that other types of client could also consume the messages - a web-based monitor for example.
 
 
 ## Queues
