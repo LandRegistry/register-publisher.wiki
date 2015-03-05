@@ -15,3 +15,4 @@ The messages are passed on to a 'fanout' exchange, with a specified routing key 
 
 Both the setup_producer() and setup_consumer() functions invoke setup_queue() to ensure that their corresponding queues exist before attempting to use them. With AMQP, it is possible to 'create' a queue but it is practically useless unless it is also 'declared' as well; _in particular, messages written to an undeclared queue will be lost._
 
+The queue names are INCOMING_QUEUE (from the SoR) and OUTGOUNG_QUEUE (to the Feeder) by default, however they can be renamed via environment variables of the same titles.
