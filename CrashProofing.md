@@ -63,6 +63,20 @@ One approach to improving the robustness of the messaging system may be to track
 
 Note that the latter advocates the use of a set to hold the ids of messages that are pending confirmation; that is fine of course but the set data itself ought to be persistent - i.e. have some kind of backup/restore mechanism to/from long-term storage.
 
+An instructive scenario (from "[Confirms and Guaranteed Delivery](https://www.rabbitmq.com/confirms.html)"):
+
+> The broker loses persistent messages if it crashes before said messages are written to disk. Under certain conditions, this causes the broker to behave in surprising ways.
+
+> For instance, consider this scenario:
+
+> * a client publishes a persistent message to a durable queue
+> * a client consumes the message from the queue (noting that the message is persistent and the queue durable), but doesn't yet ack it,
+> * the broker dies and is restarted, and
+> * the client reconnects and starts consuming messages.
+
+> At this point, the client could reasonably assume that the message will be delivered again. This is not the case: the restart has caused the broker to lose the message. In order to guarantee persistence, a client should use confirms. If the publisher's channel had been in confirm mode, the publisher would not have received an ack for the lost message (since the message hadn't been written to disk yet).
+
+
 See http://stackoverflow.com/questions/17810112/integrating-rabbitmq-with-database-transactions also:
 
 > RabbitMQ encourages you to use publisher confirms rather than transactions. Transactions do not perform well.
