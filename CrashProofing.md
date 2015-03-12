@@ -95,4 +95,10 @@ Messages can be re-published to another exchange for these events:
 
 See [https://www.rabbitmq.com/dlx.html](https://www.rabbitmq.com/dlx.html) for details.
 
+### "Heartbeats"
+
+[These](https://www.rabbitmq.com/heartbeats.html) are a way for an application to check (via polling) that a TCP connection is still viable. However they may require [asynchronous operation](http://stackoverflow.com/questions/14581986/setting-up-rabbit-mq-heartbeat-with-kombu) which has proven to be difficult to implement and which is not really appropriate anyway, so the heartbeat mechanism has not been implemented.
+
+Further. monitoring of the connections etc. will be conducted separately so such checks may not be necessary at application level.
+
 
