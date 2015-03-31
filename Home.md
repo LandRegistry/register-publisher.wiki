@@ -4,3 +4,5 @@ The "Register Publisher" (RP) implements a message-forwarding service via the [A
 
 [[Design Notes|DesignNotes]]
 
+[[RabbitMQ Installation|RabbitMQInstallation]]
+
